@@ -1,6 +1,8 @@
-import { Email } from '@mui/icons-material';
 import React, { createContext, useState, useEffect } from 'react';
-export const StudentContext = createContext();
+export const StudentContext = createContext({
+  students: null,
+  setStudents: (students) => {},
+});
 export const StudentProvider = ({children}) =>{
     const [students, setStudents] = useState([
        {
@@ -170,15 +172,15 @@ export const StudentProvider = ({children}) =>{
      }
     ])
     useEffect(() => {
-      const storedStudents = localStorage.getItem('students');
-      if (storedStudents) {
+      const storedStudents = window.localStorage.getItem('students');
+      if (storedStudents && storedStudents != "undefined") {
         setStudents(JSON.parse(storedStudents));
       }
     }, []);
   
     useEffect(() => {
       console.log('Saving to localStorage', students);
-      localStorage.setItem('students', JSON.stringify(students));
+      // window.localStorage.setItem('students', JSON.stringify(students));
     }, [students]);
     return (
         <StudentContext.Provider value={{ students, setStudents }}>
