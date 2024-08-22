@@ -1,7 +1,7 @@
-import React from 'react';
-import './Side.css';
-import { SideData } from './SideData.js';
-
+import React from 'react'
+import './Side.css'
+import { SideData } from './SideData.js'
+import { Link } from 'react-router-dom'
 function SideBar() {
   return (
     <div className='Sidebar'>
@@ -10,18 +10,15 @@ function SideBar() {
         <div className="logo-text">Akademi</div>
       </div>
       <ul className='SideBarList'>
-        {SideData.map((val, key) => {
-          return (
-            <li 
-              key={key} 
-              className='row'
-              id={window.location.pathname === val.link ? "active" : ""}
-              onClick={() => {window.location.pathname = val.link}}
-            >
-              <div id='icon'>{val.icon}</div>
-              <div id='title'>{val.title}</div>
-            </li>
-          )
+        {SideData.map((val, key) =>{
+          return(
+            <Link to={val.link} key = {key} className='row'>
+              <div id = 'icon'>{val.icon}</div>
+              <div id = 'title'>{val.title}</div>
+            </Link>
+
+          ) 
+          
         })}
       </ul>
       <div className="footer">

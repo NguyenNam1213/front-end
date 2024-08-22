@@ -31,6 +31,7 @@ const Topbar = () => {
           <span className="user-role">Admin</span>
         </Box>
       </Box>
+      <NotificationDropdown anchorEl={anchorEl} handleClose={handleClose} />
     </Box>
   );
 };
