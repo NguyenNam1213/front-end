@@ -1,47 +1,84 @@
-
-import React, { useContext } from 'react'
-import { Box, Button } from '@mui/material';
-import { TeacherContext } from '../TeacherContext';
-import "../css/Teacher.css"
+import React, { useContext, useState } from "react";
+import { Box, Button } from "@mui/material";
+import { TeacherContext } from "../TeacherContext.js";
+import "../css/Teacher.css";
+import SideBar from "../scenes/global/SideBar.jsx";
+import TeacherDetail from "../components/TeacherDetail.jsx";
 
 const Teacher = () => {
   const { teachers } = useContext(TeacherContext);
+  const [isShowDetail, setIsShowDetail] = useState(false);
+  const [currentTeacher, setCurrentTeacher] = useState(null);
 
   const handleAddNewTeacher = () => {
-    // navigate('/add-new-teacher');
+    // Logic thêm giáo viên mới
+  };
+
+  const onClickTeacher = (teacher) => {
+    setCurrentTeacher(teacher);
+    setIsShowDetail(true); // Hiển thị chi tiết giáo viên
+  };
+
+  const closeDetail = () => {
+    setIsShowDetail(false); // Đóng chi tiết giáo viên
+    setCurrentTeacher(null); // Xóa giáo viên hiện tại khi đóng
   };
 
   return (
-    <div className="teacher">
-      <Box className="teacher-header">
-        <h1 style={{fontWeight:"700",fontSize:"36px",lineHeight:"54px",color:"#303972"}}>Teachers</h1>
-        <Button
+    <>
+      <SideBar></SideBar>
+      <div className="teacher" style={{ marginLeft: "280px", padding: "16px" }}>
+        <Box className="teacher-header">
+          <h1
+            style={{
+              fontWeight: "700",
+              fontSize: "36px",
+              lineHeight: "54px",
+              color: "#303972",
+            }}
+          >
+            Teachers
+          </h1>
+          <Button
             variant="contained"
             color="primary"
             onClick={handleAddNewTeacher}
-            style={{ marginLeft: '20px', backgroundColor: '#4D44B5', color: '#fff',borderRadius:"40px" }}
+            style={{
+              marginLeft: "20px",
+              backgroundColor: "#4D44B5",
+              color: "#fff",
+              borderRadius: "40px",
+            }}
           >
             Add New Teacher
           </Button>
-      </Box>
-      <div className="teacher-list">
-        {teachers.map((teacher, index) => (
-          <div key={index} className="teacher-card">
-            <div className="teacher-avatar1"></div>
-            <div className="teacher-info1">
-              <h3>{teacher.name}</h3>
-              <p>{teacher.subject}</p>
-              <p>Email: {teacher.email}</p>
-              <p>Phone: {teacher.phone}</p>
+        </Box>
+        <div className="teacher-list">
+          {teachers.map((teacher, index) => (
+            <div
+              onClick={() => onClickTeacher(teacher)}
+              key={index}
+              className="teacher-card"
+            >
+              <div className="teacher-avatar1"></div>
+              <div className="teacher-info1">
+                <h3>{teacher.name}</h3>
+                <p>{teacher.subject}</p>
+                <p>Email: {teacher.email}</p>
+                <p>Phone: {teacher.phone}</p>
+              </div>
+              <div className="teacher-actions">
+                <button className="phone-icon">📞</button>
+                <button className="mail-icon">✉️</button>
+              </div>
             </div>
-            <div className="teacher-actions">
-              <button className="phone-icon">📞</button>
-              <button className="mail-icon">✉️</button>
-            </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
-    </div>
+      {isShowDetail && (
+        <TeacherDetail teacher={currentTeacher} closeDetail={closeDetail} />
+      )}
+    </>
   );
 };
 

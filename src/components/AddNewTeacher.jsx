@@ -4,6 +4,8 @@ import { Box, Button, TextField, Typography } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import '../css/AddNewTeacher.css';
 import { TeacherContext } from '../TeacherContext';
+import SideBar from '../scenes/global/SideBar';
+
 
 
 function AddNewTeacher() {
@@ -38,8 +40,9 @@ function AddNewTeacher() {
 
   return (
     <>
-      {/* <SideBar /> */}
-      <Box paddingLeft="390px" paddingTop="30px" display="flex" flexDirection="column" alignItems="flex-start">
+      <SideBar />
+      <div className='content' style={{marginLeft: "280px",padding:"16px"}}>
+      <Box paddingLeft="390px" paddingTop="30px" display="flex" flexDirection="column" alignItems="flex-start" >
         <Typography variant="h5" marginBottom="20px"  >Add New Teacher</Typography>
         
         <Box bgcolor="white" borderRadius="10px" width="70%" padding="20px" boxShadow="0 4px 8px rgba(0, 0, 0, 0.1)">
@@ -112,6 +115,8 @@ function AddNewTeacher() {
           Submit
         </Button>
       </Box>
+
+      </div>
     </>
   );
 }
