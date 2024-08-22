@@ -1,57 +1,35 @@
-import { Box, IconButton, useTheme } from "@mui/material";
-import { useState } from "react";
+import { Box, IconButton } from "@mui/material";
 import InputBase from "@mui/material/InputBase";
-
 import NotificationsOutlinedIcon from "@mui/icons-material/NotificationsOutlined";
 import SettingsOutlinedIcon from "@mui/icons-material/SettingsOutlined";
 import PersonOutlinedIcon from "@mui/icons-material/PersonOutlined";
 import SearchIcon from "@mui/icons-material/Search";
-import { blueGrey} from "@mui/material/colors";
-import NotificationDropdown from "../../component/NotificationDropdown";
+import './Topbar.css';
+
 const Topbar = () => {
-  const [anchorEl, setAnchorEl] = useState(null)
-
-  const handleClick = (event) => {
-    setAnchorEl(event.currentTarget);
-  };
-
-  const handleClose = () => {
-    setAnchorEl(null);
-  };
-
   return (
-    <Box display="flex" justifyContent="space-between" padding={2}>
-      
-      <Box
-          display="flex"
-          backgroundColor='white'
-          borderRadius="40px"
-          position='relative'
-          left='340px'
-          height="70%"
-        
-          top="10px"
-          
-        >
-        
-          <IconButton type="button" sx={{ padding: 1 }}>
-            <SearchIcon />
-          </IconButton>
-          <InputBase placeholder="Search" />
-        </Box>
-    
-      <Box display="flex" marginRight="40px">
-      
-       
-        <IconButton borderRadius='10px' onClick={handleClick}>
+    <Box className="topbar">
+      {/* Search Box */}
+      <Box className="search-box">
+        <IconButton type="button" className="search-button">
+          <SearchIcon />
+        </IconButton>
+        <InputBase placeholder="Search here..." className="search-input" />
+      </Box>
+
+      {/* Icons */}
+      <Box className="icons-box">
+        <IconButton className="icon-button">
           <NotificationsOutlinedIcon />
         </IconButton>
-        <IconButton>
+        <IconButton className="icon-button">
           <SettingsOutlinedIcon />
         </IconButton>
-        <IconButton>
+        <Box className="user-info1">
           <PersonOutlinedIcon />
-        </IconButton>
+          <span className="user-name">Nabila A.</span>
+          <span className="user-role">Admin</span>
+        </Box>
       </Box>
       <NotificationDropdown anchorEl={anchorEl} handleClose={handleClose} />
     </Box>

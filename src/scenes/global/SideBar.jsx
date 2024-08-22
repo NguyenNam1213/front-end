@@ -5,6 +5,10 @@ import { Link } from 'react-router-dom'
 function SideBar() {
   return (
     <div className='Sidebar'>
+      <div className="logo">
+        <div className="logo-icon">A</div>
+        <div className="logo-text">Akademi</div>
+      </div>
       <ul className='SideBarList'>
         {SideData.map((val, key) =>{
           return(
@@ -17,8 +21,11 @@ function SideBar() {
           
         })}
       </ul>
+      <div className="footer">
+        <p>Akademi - School Admission Dashboard        Made with ❤️ by Peterdraw</p>
+      </div>
     </div>
   )
 }
 
-export default SideBar
+export default SideBar;
