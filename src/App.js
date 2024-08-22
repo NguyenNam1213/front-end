@@ -10,12 +10,22 @@ import { StudentProvider } from "./StudentContext";
 import Calendar from "./component/Calendar";
 import StudentDetail from "./component/StudentDetail";
 import Finance from "./page/Finance";
+import Teacher from "./page/Teacher";
+import { TeacherProvider } from "./TeacherContext";
+import AddNewTeacher from "./components/AddNewTeacher";
+import TeacherDetail from "./components/TeacherDetail";
 function App() {
   return (
    
     <div className="app">
+     
+        <TeacherProvider>
+        
       <StudentProvider>
       <Routes>
+        <Route path="/Teacher/:teacherId" element={<TeacherDetail />} />
+        <Route path="/AddNewTeacher" element={<AddNewTeacher />} />
+        <Route path="/Teacher" element={<Teacher/>}></Route>
 				<Route path="/" element={<Home />} />
         <Route path="/Student" element={<Table1 />} />  
         <Route path="/Food" element={<Food />} />
@@ -26,6 +36,8 @@ function App() {
         <Route path="/Student/:studentId" element={<StudentDetail />} />
 			</Routes>
       </StudentProvider>
+        </TeacherProvider>
+
     </div>
   );
 }
