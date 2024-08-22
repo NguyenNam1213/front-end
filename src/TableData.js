@@ -1,47 +1,98 @@
 export const mockDataTeam = [
-    {
-      id: '#123456789',
-      name: "Samanta William",
-      data: "March 25, 2021",
-      parent: "Mana William ",
-      city: "Jakarta"
-    },
-    {
-        id: '#123456789',
-        name: "Tony Soap",
-        data: "March 25, 2021",
-        parent: "Jame Soap",
-        city: "Jakarta"
-      },
-    {
-        id: '#123456789',
-        name: "Karen Hope",
-        data: "March 25, 2021",
-        parent: "Justin Hope",
-        city: "Jakarta"
-      },
-      {
-        id: '#123456789',
-        name: "Jordan Nico",
-        data: "March 25, 2021",
-        parent: "Amanda Nico",
-        city: "Jakarta"
-      },
-      {
-        id: '#123456789',
-        name: "Jordan Nico",
-        data: "March 25, 2021",
-        parent: "Amanda Nico",
-        city: "Jakarta"
-      },
-      {
-        id: '#123456789',
-        name: "Jordan Nico",
-        data: "March 25, 2021",
-        parent: "Amanda Nico",
-        city: "Jakarta"
-      },
-    
-  ];
-  
-  
+  {
+    id: '#1',
+    name: 'Dimitres Viga',
+    data: 'March 25, 2021',
+    parent: 'Anna Viga',
+    city: 'New York',
+    subject: 'Mathematics',
+  },
+  {
+    id: '#2',
+    name: 'Tom Housenburg',
+    data: 'April 10, 2021',
+    parent: 'James Housenburg',
+    city: 'Los Angeles',
+    subject: 'Science',
+  },
+  {
+    id: '#3',
+    name: 'Dana Benevista',
+    data: 'June 15, 2021',
+    parent: 'Maria Benevista',
+    city: 'Chicago',
+    subject: 'Art',
+  },
+  {
+    id: '#4',
+    name: 'Salvadore',
+    data: 'July 20, 2021',
+    parent: 'Lucia Morbeau',
+    city: 'Miami',
+    subject: 'Biology',
+  },
+  {
+    id: '#5',
+    name: 'Maria Historia',
+    data: 'August 5, 2021',
+    parent: 'Gabriel Historia',
+    city: 'Houston',
+    subject: 'History',
+  },
+  {
+    id: '#6',
+    name: 'Jack Sally',
+    data: 'September 15, 2021',
+    parent: 'Laura Sally',
+    city: 'Phoenix',
+    subject: 'Physics',
+  },
+  {
+    id: '#7',
+    name: 'Lula Beatrice',
+    data: 'October 25, 2021',
+    parent: 'Sandra Beatrice',
+    city: 'Philadelphia',
+    subject: 'Algorithm',
+  },
+  {
+    id: '#8',
+    name: 'Nella Vita',
+    data: 'November 10, 2021',
+    parent: 'Rosa Vita',
+    city: 'San Antonio',
+    subject: 'English',
+  },
+  {
+    id: '#9',
+    name: 'Nadia Laravela',
+    data: 'December 1, 2021',
+    parent: 'Mark Laravela',
+    city: 'San Diego',
+    subject: 'Programming',
+  },
+  {
+    id: '#10',
+    name: 'Dakota Farral',
+    data: 'January 20, 2022',
+    parent: 'Evan Farral',
+    city: 'Dallas',
+    subject: 'Science',
+  },
+  {
+    id: '#11',
+    name: 'Miranda Adila',
+    data: 'February 15, 2022',
+    parent: 'Chris Adila',
+    city: 'San Jose',
+    subject: 'Art',
+  },
+  {
+    id: '#12',
+    name: 'Indiana Barker',
+    data: 'March 25, 2022',
+    parent: 'Paul Barker',
+    city: 'Austin',
+    subject: 'Biology',
+  },
+];
