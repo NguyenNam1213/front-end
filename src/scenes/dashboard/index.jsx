@@ -1,8 +1,10 @@
 import React from 'react'
-
+import TopBar from '../global/TopBar'
 function DashBoard() {
   return (
-    <div>DashBoard</div>
+    <div>
+      <TopBar></TopBar>
+    </div>
   )
 }
 

@@ -12,7 +12,7 @@ export const SideData = [
     {
         title: "DashBoard",
         icon: <HomeIcon></HomeIcon>,
-        link: "/DashBoard"
+        link: "/"
     },
 
     {

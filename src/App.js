@@ -1,13 +1,31 @@
 import TopBar from "./scenes/global/TopBar";
-import Home from "./page/FoodDetail"
+import Home from "./page/Home"
+import FoodDetail from "./component/FoodDetail";
 import SideBar from "./scenes/global/SideBar";
-import { Table } from "@mui/material";
+import Table1 from "./page/Table_Student"
+import Food from "./page/Food";
+import AddStudent from "./component/AddStudent"
+import { Route, Routes } from "react-router-dom";
+import { StudentProvider } from "./StudentContext";
+import Calendar from "./component/Calendar";
+import StudentDetail from "./component/StudentDetail";
+import Finance from "./page/Finance";
 function App() {
   return (
+   
     <div className="app">
-      <TopBar></TopBar>
-      <SideBar></SideBar>
-      
+      <StudentProvider>
+      <Routes>
+				<Route path="/" element={<Home />} />
+        <Route path="/Student" element={<Table1 />} />  
+        <Route path="/Food" element={<Food />} />
+        <Route path="/Finance" element={<Finance />} />
+        <Route path="/AddStudent" element={<AddStudent />} />
+        <Route path = "/Event"  element={<Calendar/>}></Route>
+        <Route path="/Food/:foodId" element={<FoodDetail />} />
+        <Route path="/Student/:studentId" element={<StudentDetail />} />
+			</Routes>
+      </StudentProvider>
     </div>
   );
 }
