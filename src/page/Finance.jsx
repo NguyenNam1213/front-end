@@ -9,6 +9,8 @@ import { useContext } from 'react';
 import { StudentContext } from '../StudentContext';
 import { DataGrid } from '@mui/x-data-grid';
 import { expenseData } from '../TableData';
+import "../css/Finance.css"
+
 function Finance() {
   const {students} = useContext(StudentContext);
 
@@ -28,33 +30,33 @@ function Finance() {
     { field: "state", flex: 0.5, headerName: "" },
   ];
   return (
-    <div>
+    <div className="finance">
       <SideBar></SideBar>
         <Box marginLeft="340px" marginTop="30px">
-          <Typography variant='h4'>Finance</Typography>
+          <Typography variant='h4' style={{color:"#303972",fontWeight:"700",fontSize:"36px",lineHeight:"54px"}}>Finance</Typography>
           <Box display="flex" gap ="20px" marginTop  = "30px" justifyContent="center">
-            <Box bgcolor="white" borderRadius="20px" width="300px" height="132px" display="flex">
-              <Person4Icon sx = {{marginTop : "43px",marginLeft: "10px" ,width: "50px", height: "50px"}}></Person4Icon>
+            <Box className="finance-card" bgcolor="white" borderRadius="20px" width="300px" height="132px" display="flex">
+              <Person4Icon sx = {{marginTop : "43px",marginLeft: "10px" ,width: "50px", height: "50px",color:"#4D44B5"}}></Person4Icon>
               <Box sx = {{marginTop : "25px",marginLeft: "30px"}}>
                 <Typography color="#A098AE">Total Student</Typography>
                 <Typography variant='h5' color="#303972">936</Typography>
-                <Typography color="#A098AE">+10% than last month</Typography>
+                <Typography color="#A098AE"><span style={{color:"#4CBC9A"}}>+10%</span> than last month</Typography>
               </Box>
             </Box>
-            <Box bgcolor="white" borderRadius="20px" width="300px" height="132px" display="flex">
-              <Person4Icon sx = {{marginTop : "43px",marginLeft: "10px" ,width: "50px", height: "50px"}}></Person4Icon>
+            <Box className="finance-card" bgcolor="white" borderRadius="20px" width="300px" height="132px" display="flex">
+              <Person4Icon sx = {{marginTop : "43px",marginLeft: "10px" ,width: "50px", height: "50px",color:"#FB7D5B"}}></Person4Icon>
               <Box sx = {{marginTop : "25px",marginLeft: "30px"}}>
                 <Typography color="#A098AE">Total Teacher</Typography>
                 <Typography variant='h5' color="#303972">936</Typography>
-                <Typography color="#A098AE">-0.5% than last month</Typography>
+                <Typography color="#A098AE"><span style={{color:"red"}}>-0.5%</span> than last month</Typography>
               </Box>
             </Box>
-            <Box bgcolor="white" borderRadius="20px" width="300px" height="132px" display="flex">
-              <PaidIcon sx = {{marginTop : "43px",marginLeft: "10px" ,width: "50px", height: "50px"}}></PaidIcon>
+            <Box className="finance-card" bgcolor="white" borderRadius="20px" width="300px" height="132px" display="flex">
+              <PaidIcon sx = {{marginTop : "43px",marginLeft: "10px" ,width: "50px", height: "50px",color:"#FCC43E"}}></PaidIcon>
               <Box sx = {{marginTop : "25px",marginLeft: "30px"}}>
                 <Typography color="#A098AE">School Balance</Typography>
                 <Typography variant='h5' color="#303972">$123,456</Typography>
-                <Typography color="#A098AE">+23% than last month</Typography>
+                <Typography color="#A098AE"><span style={{color:"#4CBC9A"}}>+23%</span> than last month</Typography>
               </Box>
             </Box>
           </Box>

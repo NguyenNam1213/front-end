@@ -9,7 +9,7 @@ function SideBar() {
         <div className="logo-icon">A</div>
         <div className="logo-text">Akademi</div>
       </div>
-      <ul className='SideBarList'>
+      <ul className='SideBarList' style={{textDecoration:"none"}}>
         {SideData.map((val, key) =>{
           return(
             <Link to={val.link} key = {key} className='row'>

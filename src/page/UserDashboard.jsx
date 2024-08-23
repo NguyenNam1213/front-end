@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Box, Typography, Button, TextField, Avatar } from '@mui/material';
 import '../css/UserDashboard.css';
+import SideBar from '../scenes/global/SideBar';
 
 function UserDashboard() {
     // State cho phần Contacts
@@ -32,7 +33,9 @@ function UserDashboard() {
     };
 
     return (
-        <Box className="user-dashboard">
+        <>
+    <SideBar/>
+        <Box className="user-dashboard" style={{ marginLeft: "280px", padding: "16px" }}>
             {/* User Info */}
             <Box className="user-info">
                 <Avatar className="user-avatar" style={{ width: "120px", height: "120px" }} />
@@ -118,6 +121,7 @@ function UserDashboard() {
                 </Box>
             </Box>
         </Box>
+        </>
     );
 }
 
