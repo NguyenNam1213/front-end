@@ -30,7 +30,7 @@ const Topbar = () => {
 
       {/* Icons */}
       <Box className="icons-box">
-        <IconButton className="icon-button">
+        <IconButton className="icon-button" onClick={handleClick}>
           <NotificationsOutlinedIcon />
         </IconButton>
         <IconButton className="icon-button">

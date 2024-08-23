@@ -41,7 +41,7 @@ function AddStudent() {
   return (
     <>
     <SideBar></SideBar>
-    <Box  paddingLeft="390px" paddingTop="30px" display="flex" flexDirection="column" alignItems="flex-start">
+    <Box  paddingLeft="390px" paddingTop="30px" display="flex" flexDirection="column" alignItems="flex-start" marginLeft="130px">
       <Typography variant="h5" marginBottom="20px">Add New Student</Typography>
       {/* Student info */}
 

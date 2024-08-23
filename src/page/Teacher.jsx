@@ -4,14 +4,15 @@ import { TeacherContext } from "../TeacherContext.js";
 import "../css/Teacher.css";
 import SideBar from "../scenes/global/SideBar.jsx";
 import TeacherDetail from "../components/TeacherDetail.jsx";
+import { useNavigate } from "react-router-dom";
 
 const Teacher = () => {
   const { teachers } = useContext(TeacherContext);
   const [isShowDetail, setIsShowDetail] = useState(false);
   const [currentTeacher, setCurrentTeacher] = useState(null);
-
+  const navigate = useNavigate();
   const handleAddNewTeacher = () => {
-    // Logic thêm giáo viên mới
+    navigate("/AddNewTeacher")
   };
 
   const onClickTeacher = (teacher) => {
