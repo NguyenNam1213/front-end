@@ -13,7 +13,8 @@ import Finance from "./page/Finance";
 import Teacher from "./page/Teacher";
 import { TeacherProvider } from "./TeacherContext";
 import AddNewTeacher from "./components/AddNewTeacher";
-import TeacherDetail from "./components/TeacherDetail";
+import UserDashboard from "./page/UserDashboard";
+import Register from "./Register";
 function App() {
   return (
    
@@ -23,8 +24,9 @@ function App() {
         
       <StudentProvider>
       <Routes>
-        <Route path="/Teacher/:teacherId" element={<TeacherDetail />} />
-        <Route path="/AddNewTeacher" element={<AddNewTeacher />} />
+        <Route path="/Register" element={<Register/>}/>
+        <Route path="/User" element={<UserDashboard/>}/>
+        <Route path="/AddNewTeacher" element={<AddNewTeacher/>} />
         <Route path="/Teacher" element={<Teacher/>}></Route>
 				<Route path="/" element={<Home />} />
         <Route path="/Student" element={<Table1 />} />  

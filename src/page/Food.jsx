@@ -54,7 +54,7 @@ function Food() {
     <>
     <SideBar></SideBar>
     <Box paddingLeft="320px">
-      <Typography>Food</Typography>
+      <Typography style={{color:"#303972",fontWeight:"700",fontSize:"36px",lineHeight:"54px"}}>Food</Typography>
      
       <Box m = "40px 0 0 0" width="80%">
         <DataGrid rows = {foodData} columns = {columns}></DataGrid>

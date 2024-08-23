@@ -41,6 +41,7 @@ function AddStudent() {
   return (
     <>
     <SideBar></SideBar>
+    <div style={{ marginLeft: "280px", padding: "16px" }}>
     <Box  paddingLeft="390px" paddingTop="30px" display="flex" flexDirection="column" alignItems="flex-start">
       <Typography variant="h5" marginBottom="20px">Add New Student</Typography>
       {/* Student info */}
@@ -95,7 +96,7 @@ function AddStudent() {
           <TextField
             sx={{ width: "60%" }}
             label="Email"
-            name="email"
+name="email"
             value={formData.email}
             onChange={handleChange}
             margin="normal"
@@ -116,6 +117,8 @@ function AddStudent() {
         Add Student
     </Button>
     </Box>
+    </div>
+   
     </>
   );
 }

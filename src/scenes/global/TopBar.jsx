@@ -6,10 +6,17 @@ import SettingsOutlinedIcon from "@mui/icons-material/SettingsOutlined";
 import PersonOutlinedIcon from "@mui/icons-material/PersonOutlined";
 import SearchIcon from "@mui/icons-material/Search";
 import NotificationDropdown from "../../component/NotificationDropdown";
+import { useNavigate } from "react-router-dom";
 import './Topbar.css';
 
 const Topbar = () => {
-  const [anchorEl, setAnchorEl] = useState(null)
+  const navigate = useNavigate(); // Khởi tạo useNavigate để sử dụng điều hướng
+
+  const handleRegister = () => {
+    navigate("/Register"); // Điều hướng đến trang Register
+  };
+
+  const [anchorEl, setAnchorEl] = useState(null);
 
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -18,6 +25,7 @@ const Topbar = () => {
   const handleClose = () => {
     setAnchorEl(null);
   };
+
   return (
     <Box className="topbar">
       {/* Search Box */}
@@ -36,11 +44,11 @@ const Topbar = () => {
         <IconButton className="icon-button">
           <SettingsOutlinedIcon />
         </IconButton>
-        <Box className="user-info1">
+        <IconButton className="user-info1" onClick={handleRegister} style={{borderRadius:"10px"}}>
           <PersonOutlinedIcon />
-          <span className="user-name">Nabila A.</span>
-          <span className="user-role">Admin</span>
-        </Box>
+          <span className="user-name">Admin</span>
+          {/* <span className="user-role">Admin</span> */}
+        </IconButton>
       </Box>
       <NotificationDropdown anchorEl={anchorEl} handleClose={handleClose} />
     </Box>

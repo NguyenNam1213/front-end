@@ -1,4 +1,4 @@
-import React, { useContext } from 'react';
+import React, { useContext, useEffect } from 'react';
 import { Box, Typography, IconButton, TextField, Dialog, DialogActions, DialogContent, DialogTitle } from '@mui/material';
 import { DataGrid, GridColDef} from '@mui/x-data-grid';
 import { useState } from 'react';
@@ -13,10 +13,12 @@ import { useNavigate } from 'react-router-dom';
 import { StudentContext } from '../StudentContext';
 import { Link } from 'react-router-dom';
 import { render } from '@testing-library/react';
+import DeleteIcon from '@mui/icons-material/Delete';
+import Menu from '@mui/material';
 function Table_Student() {
-  const {students} = useContext(StudentContext);
+  const {students, setStudents} = useContext(StudentContext);
   const navigate = useNavigate();
-
+  const [showDelete, setShowDelete] = useState(false);
   const columns = [
     { field: "id", headerName: "Id" },
     { field: "name", headerName: "Name", flex: 0.5, renderCell: (params) =>(
@@ -38,14 +40,34 @@ function Table_Student() {
         </IconButton>
       </Box>
       )},
-    { field: "action", headerName: "Action" ,renderCell: () => (
-      <IconButton>
-        <MoreHorizIcon />
-      </IconButton>)}
+    { field: "action", headerName: "Action" ,renderCell: (x) => (
+      <Box display="flex">
+        <IconButton onClick={() => setShowDelete(x.row.id)}>
+          <MoreHorizIcon />
+        </IconButton>
+        {showDelete === x.row.id && (
+          <IconButton color='erro' onClick={() => handleDelete(x.row.id)}>
+            <DeleteIcon></DeleteIcon>
+          </IconButton>
+        )}
+      </Box>)}
   ];
+
+  useEffect( () => {
+    let studentLst = window.localStorage.getItem('students');
+    if (studentLst && studentLst != "undefined") {
+      setStudents(JSON.parse(studentLst));
+    }
+  }, [])
 
   const handleNewStudent = () => {
     navigate('/AddStudent');
+  };
+  const handleDelete = (id) => {
+    const updatedStudents = students.filter((student) => student.id !== id);
+    setStudents(updatedStudents);
+    window.localStorage.setItem('students', JSON.stringify(updatedStudents));
+    setShowDelete(null); 
   };
 
   return (
@@ -57,7 +79,7 @@ function Table_Student() {
           <Box
             display="flex"
             bgcolor="white"
-            borderRadius="40px"
+borderRadius="40px"
             width="20%"
             marginTop="20px"
             position="relative"
