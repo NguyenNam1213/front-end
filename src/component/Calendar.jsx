@@ -82,7 +82,7 @@ function Calendar() {
             display="flex"
             justifyContent="center"
             alignItems="center">
-            <Typography variant="h5">Schedule details</Typography>
+<Typography variant="h5">Schedule details</Typography>
           </Box>
           <List>
             {currentEvents.map((event) => (
@@ -120,3 +120,4 @@ function Calendar() {
 }
 
 export default Calendar;
+

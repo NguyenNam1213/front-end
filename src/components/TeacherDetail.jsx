@@ -1,9 +1,24 @@
-import React from "react";
+import React, { useContext } from "react";
 import { Box, Typography, Avatar, Button } from "@mui/material";
+import { TeacherContext } from "../TeacherContext";
 import "../css/TeacherDetail.css";
 
 function TeacherDetail({ teacher, closeDetail }) {
+  const { teachers, setTeachers } = useContext(TeacherContext);
+
   if (!teacher) return null;
+
+  const handleDeleteTeacher = () => {
+    // Xóa giáo viên khỏi danh sách
+    const updatedTeachers = teachers.filter((t) => t.id !== teacher.id);
+    setTeachers(updatedTeachers);
+
+    // Lưu lại danh sách giáo viên mới vào localStorage
+    localStorage.setItem("teachers", JSON.stringify(updatedTeachers));
+
+    // Đóng chi tiết giáo viên
+    closeDetail();
+  };
 
   return (
     <div className="detail-container">
@@ -15,6 +30,16 @@ function TeacherDetail({ teacher, closeDetail }) {
         <Button onClick={closeDetail} style={{ marginBottom: "20px" }}>
           Back to Teacher List
         </Button>
+
+        {/* Nút Xóa */}
+        <Button
+          onClick={handleDeleteTeacher}
+          style={{ marginBottom: "20px", marginLeft: "20px" }}
+          color="error"
+        >
+          Delete Teacher
+        </Button>
+
         {/* Header Section */}
         <Box className="header-section">
           <Avatar

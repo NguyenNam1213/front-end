@@ -1,16 +1,24 @@
 import { Box, IconButton } from "@mui/material";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import InputBase from "@mui/material/InputBase";
 import NotificationsOutlinedIcon from "@mui/icons-material/NotificationsOutlined";
 import SettingsOutlinedIcon from "@mui/icons-material/SettingsOutlined";
 import PersonOutlinedIcon from "@mui/icons-material/PersonOutlined";
-import SearchIcon from "@mui/icons-material/Search";
+// import SearchIcon from "@mui/material/Search";
 import NotificationDropdown from "../../component/NotificationDropdown";
 import { useNavigate } from "react-router-dom";
 import './Topbar.css';
 
 const Topbar = () => {
   const navigate = useNavigate(); // Khởi tạo useNavigate để sử dụng điều hướng
+  const [username, setUsername] = useState("Admin"); // Default is Admin if no user is logged in
+
+  useEffect(() => {
+    const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+    if (currentUser && currentUser.username) {
+      setUsername(currentUser.username);
+    }
+  }, []);
 
   const handleRegister = () => {
     navigate("/Register"); // Điều hướng đến trang Register
@@ -31,7 +39,7 @@ const Topbar = () => {
       {/* Search Box */}
       <Box className="search-box">
         <IconButton type="button" className="search-button">
-          <SearchIcon />
+          {/* <SearchIcon /> */}
         </IconButton>
         <InputBase placeholder="Search here..." className="search-input" />
       </Box>
@@ -44,9 +52,9 @@ const Topbar = () => {
         <IconButton className="icon-button">
           <SettingsOutlinedIcon />
         </IconButton>
-        <IconButton className="user-info1" onClick={handleRegister} style={{borderRadius:"10px"}}>
+        <IconButton className="user-info1" onClick={handleRegister} style={{ borderRadius: "10px" }}>
           <PersonOutlinedIcon />
-          <span className="user-name">Admin</span>
+          <span className="user-name">{username}</span>
           {/* <span className="user-role">Admin</span> */}
         </IconButton>
       </Box>
