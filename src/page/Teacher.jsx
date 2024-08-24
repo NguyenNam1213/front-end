@@ -1,4 +1,4 @@
-import React, { useContext, useState } from "react";
+import React, { useContext, useState, useEffect } from "react";
 import { Box, Button } from "@mui/material";
 import { TeacherContext } from "../TeacherContext.js";
 import "../css/Teacher.css";
@@ -6,12 +6,20 @@ import SideBar from "../scenes/global/SideBar.jsx";
 import TeacherDetail from "../components/TeacherDetail.jsx";
 import { useNavigate } from "react-router-dom"; 
 import Topbar from "../scenes/global/TopBar.jsx";
+
 const Teacher = () => {
-  const { teachers } = useContext(TeacherContext);
+  const { teachers, setTeachers } = useContext(TeacherContext);
   const [isShowDetail, setIsShowDetail] = useState(false);
   const [currentTeacher, setCurrentTeacher] = useState(null);
   const navigate = useNavigate();
-  
+
+  // Tải dữ liệu giáo viên từ localStorage khi component được render
+  useEffect(() => {
+    const storedTeachers = localStorage.getItem('teachers');
+    if (storedTeachers) {
+      setTeachers(JSON.parse(storedTeachers));
+    }
+  }, [setTeachers]);
 
   const handleAddNewTeacher = () => {
     navigate("/AddNewTeacher");
@@ -29,7 +37,6 @@ const Teacher = () => {
 
   return (
     <>
-    
       <SideBar></SideBar>
       <div className="teacher" style={{ marginLeft: "280px", padding: "16px" }}>
         <Box className="teacher-header">
