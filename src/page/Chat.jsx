@@ -11,10 +11,6 @@ function Chat() {
       setSelectedUser(user);
       
     };
-  
-
-
-
   return (
     <>
     <SideBar></SideBar>
