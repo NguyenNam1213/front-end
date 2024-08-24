@@ -1,18 +1,20 @@
-import React, { useContext, useState } from "react";
+import React, { useContext, useState, useEffect } from "react";
 import { Box, Button } from "@mui/material";
 import { TeacherContext } from "../TeacherContext.js";
 import "../css/Teacher.css";
 import SideBar from "../scenes/global/SideBar.jsx";
 import TeacherDetail from "../components/TeacherDetail.jsx";
-import { useNavigate } from "react-router-dom";
-
+import { useNavigate } from "react-router-dom"; 
+import Topbar from "../scenes/global/TopBar.jsx";
 const Teacher = () => {
-  const { teachers } = useContext(TeacherContext);
+  const { teachers, setTeachers } = useContext(TeacherContext);
   const [isShowDetail, setIsShowDetail] = useState(false);
   const [currentTeacher, setCurrentTeacher] = useState(null);
   const navigate = useNavigate();
+  
+
   const handleAddNewTeacher = () => {
-    navigate("/AddNewTeacher")
+    navigate("/AddNewTeacher");
   };
 
   const onClickTeacher = (teacher) => {
@@ -25,8 +27,16 @@ const Teacher = () => {
     setCurrentTeacher(null); // Xóa giáo viên hiện tại khi đóng
   };
 
+  useEffect( () => {
+    let teacherLst = window.localStorage.getItem('teachers');
+    if (teacherLst && teacherLst != "undefined") {
+      setTeachers(JSON.parse(teacherLst));
+    }
+  }, [])
+  
   return (
     <>
+    
       <SideBar></SideBar>
       <div className="teacher" style={{ marginLeft: "280px", padding: "16px" }}>
         <Box className="teacher-header">

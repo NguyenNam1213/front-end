@@ -206,5 +206,43 @@ export const expenseData = [
 { id: "#12141601", money: "$43000", state: "Canceled" },
 { id: "#12141602", money: "$32000", state: "Complete" },
 { id: "#12141603", money: "$12000", state: "Pending" }
+
+]
+export const BarChartData = [
+  {
+    "country": "Mon",
+    "this week": 90,
+    "last week": 151
+},
+{
+    "country": "Tue",
+    "this week": 120,
+    "last week": 132
+},
+{
+    "country": "Wed",
+    "this week": 95,
+    "last week": 125
+},
+{
+    "country": "Thu",
+    "this week": 110,
+    "last week": 143
+},
+{
+    "country": "Fri",
+    "this week": 80,
+    "last week": 110
+},
+{
+    "country": "Sat",
+    "this week": 105,
+    "last week": 130
+},
+{
+    "country": "Sun",
+    "this week": 100,
+    "last week": 140
+}
 ]
 

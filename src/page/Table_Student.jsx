@@ -79,7 +79,7 @@ function Table_Student() {
           <Box
             display="flex"
             bgcolor="white"
-            borderRadius="40px"
+borderRadius="40px"
             width="20%"
             marginTop="20px"
             position="relative"

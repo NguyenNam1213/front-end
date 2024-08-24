@@ -34,7 +34,9 @@ function AddNewTeacher() {
       id: `#${Date.now()}`,
       ...formData
     };
-    setTeachers([...teachers, newTeacher]);
+    const updatedTeachers = [...teachers, newTeacher];
+    setTeachers(updatedTeachers);
+    localStorage.setItem('teachers', JSON.stringify(updatedTeachers));
     navigate('/Teacher');
   };
 

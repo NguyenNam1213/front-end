@@ -1,4 +1,4 @@
-import React, { createContext, useState } from "react";
+import React, { createContext, useState, useEffect } from "react";
 export const TeacherContext = createContext();
 export const TeacherProvider = ({ children }) => {
   const [teachers, setTeachers] = useState([
@@ -159,6 +159,12 @@ export const TeacherProvider = ({ children }) => {
       expertise: "World History, Philosophy, Prehistoric, Culture, Ancient",
     },
   ]);
+  useEffect(() => {
+    const storedTeachers = window.localStorage.getItem('teachers');
+    if (storedTeachers && storedTeachers != "undefined") {
+      setTeachers(JSON.parse(storedTeachers));
+    }
+  }, []);
   return (
     <TeacherContext.Provider value={{ teachers, setTeachers }}>
       {children}

@@ -4,7 +4,7 @@
   align-items: center;
   padding: 10px 20px; /* Điều chỉnh padding để tạo khoảng cách */
 
-  height: 80px; /* Chiều cao của topbar */
+  height: 50px; /* Chiều cao của topbar */
   position: fixed;
   top: 0;
   left: 280px; /* Để khớp với chiều rộng của sidebar */

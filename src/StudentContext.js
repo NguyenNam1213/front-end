@@ -107,7 +107,7 @@ export const StudentProvider = ({children}) =>{
        {
          id: '#123456790',
          name: "James Wilson",
-         date: "December 01, 2021",
+        date: "December 01, 2021",
          parent: "Robert Wilson",
          city: "Medan",
          grade: "VII B",
