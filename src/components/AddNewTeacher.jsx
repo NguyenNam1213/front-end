@@ -1,12 +1,9 @@
-
 import React, { useContext, useState } from 'react';
 import { Box, Button, TextField, Typography } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import '../css/AddNewTeacher.css';
 import { TeacherContext } from '../TeacherContext';
 import SideBar from '../scenes/global/SideBar';
-
-
 
 function AddNewTeacher() {
   const navigate = useNavigate();
@@ -34,7 +31,12 @@ function AddNewTeacher() {
       id: `#${Date.now()}`,
       ...formData
     };
-    setTeachers([...teachers, newTeacher]);
+    const updatedTeachers = [...teachers, newTeacher];
+    setTeachers(updatedTeachers);
+
+    // Lưu dữ liệu giáo viên vào localStorage
+    localStorage.setItem('teachers', JSON.stringify(updatedTeachers));
+
     navigate('/Teacher');
   };
 

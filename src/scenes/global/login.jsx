@@ -14,11 +14,13 @@ import {
 import Visibility from "@mui/icons-material/Visibility";
 import VisibilityOff from "@mui/icons-material/VisibilityOff";
 import LoginIcon from "@mui/icons-material/Login";
+import { useNavigate } from "react-router-dom";
 
 const isEmail = (email) =>
   /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,4}$/i.test(email);
 
 export default function Login() {
+  const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
 
   const [emailInput, setEmailInput] = useState("");
@@ -78,10 +80,16 @@ export default function Login() {
       if (rememberMe) {
         localStorage.setItem("currentUser", JSON.stringify(user));
       }
+      // Chuyển hướng đến trang UserDashboard
+      navigate("/User");
     } else {
       setFormValid("Invalid Email or Password. Please Try Again.");
     }
   };
+
+ 
+
+
 
   return (
     <div>

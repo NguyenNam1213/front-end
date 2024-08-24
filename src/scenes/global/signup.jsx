@@ -1,87 +1,24 @@
 import React, { useState } from "react";
-import {
-  TextField,
-  InputAdornment,
-  FormControl,
-  InputLabel,
-  IconButton,
-  Button,
-  Input,
-  Alert,
-  Stack,
-} from "@mui/material";
-import Visibility from "@mui/icons-material/Visibility";
-import VisibilityOff from "@mui/icons-material/VisibilityOff";
-import LoginIcon from "@mui/icons-material/Login";
+import { TextField, Button, Stack, Alert } from "@mui/material";
+import { useNavigate } from "react-router-dom";
 
-// Email Validation
-const isEmail = (email) =>
-  /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,4}$/i.test(email);
-
-export default function Signup() {
-  const [showPassword, setShowPassword] = useState(false);
-
+const Register = () => {
+  const navigate = useNavigate();
   const [usernameInput, setUsernameInput] = useState("");
   const [emailInput, setEmailInput] = useState("");
   const [passwordInput, setPasswordInput] = useState("");
-
-  const [usernameError, setUsernameError] = useState(false);
-  const [emailError, setEmailError] = useState(false);
-  const [passwordError, setPasswordError] = useState(false);
-
   const [formValid, setFormValid] = useState(null);
   const [success, setSuccess] = useState(null);
 
-  const handleClickShowPassword = () => setShowPassword((show) => !show);
-  const handleMouseDownPassword = (event) => {
-    event.preventDefault();
-  };
-
-  const handleUsername = () => {
-    if (!usernameInput) {
-      setUsernameError(true);
-      return;
-    }
-    setUsernameError(false);
-  };
-
-  const handleEmail = () => {
-    if (!isEmail(emailInput)) {
-      setEmailError(true);
-      return;
-    }
-    setEmailError(false);
-  };
-
-  const handlePassword = () => {
-    if (!passwordInput || passwordInput.length < 5 || passwordInput.length > 20) {
-      setPasswordError(true);
-      return;
-    }
-    setPasswordError(false);
-  };
-
   const handleSubmit = () => {
     setSuccess(null);
-
-    if (usernameError || !usernameInput) {
-      setFormValid("Username must be 5 to 15 characters long. Please Re-Enter");
-      return;
-    }
-
-    if (emailError || !emailInput) {
-      setFormValid("Email is Invalid. Please Re-Enter");
-      return;
-    }
-
-    if (passwordError || !passwordInput) {
-      setFormValid("Password must be 5 to 20 characters long. Please Re-Enter");
-      return;
-    }
-
     setFormValid(null);
 
-    // Lưu trữ tài khoản vào Local Storage
+    if (!usernameInput || !emailInput || !passwordInput) {
+      setFormValid("All fields are required.");
+      return;
+    }
+
     const users = JSON.parse(localStorage.getItem("users")) || [];
     const newUser = {
       username: usernameInput,
@@ -89,91 +26,71 @@ export default function Signup() {
       password: passwordInput,
     };
 
+    // Lưu thông tin người dùng vào localStorage
     users.push(newUser);
     localStorage.setItem("users", JSON.stringify(users));
+    localStorage.setItem("currentUser", JSON.stringify(newUser));
+    setSuccess("Registration Successful");
 
-    setSuccess("Account Created Successfully");
+    // Chuyển hướng đến trang UserDashboard
+    navigate("/login");
   };
+
+  
 
   return (
     <div>
-      <div style={{ marginTop: "10px" }}>
+      <div style={{ marginTop: "5px" }}>
         <TextField
-          error={usernameError}
           label="Username"
-          variant="standard"
           fullWidth
+          variant="standard"
+          sx={{ width: "100%" }}
+          size="small"
           value={usernameInput}
           onChange={(event) => setUsernameInput(event.target.value)}
-          onBlur={handleUsername}
         />
       </div>
-
       <div style={{ marginTop: "5px" }}>
         <TextField
           label="Email Address"
           fullWidth
-          error={emailError}
           variant="standard"
+          sx={{ width: "100%" }}
+          size="small"
           value={emailInput}
-          onBlur={handleEmail}
           onChange={(event) => setEmailInput(event.target.value)}
         />
       </div>
       <div style={{ marginTop: "5px" }}>
-        <FormControl fullWidth variant="standard">
-          <InputLabel error={passwordError} htmlFor="standard-adornment-password">
-            Password
-          </InputLabel>
-          <Input
-            error={passwordError}
-            onBlur={handlePassword}
-            id="standard-adornment-password"
-            type={showPassword ? "text" : "password"}
-            onChange={(event) => setPasswordInput(event.target.value)}
-            value={passwordInput}
-            endAdornment={
-              <InputAdornment position="end">
-                <IconButton
-                  aria-label="toggle password visibility"
-                  onClick={handleClickShowPassword}
-                  onMouseDown={handleMouseDownPassword}
-                >
-                  {showPassword ? <VisibilityOff /> : <Visibility />}
-                </IconButton>
-              </InputAdornment>
-            }
-          />
-        </FormControl>
-      </div>
-
-      <div style={{ marginTop: "10px" }}>
-        <Button
-          variant="contained"
+        <TextField
+          label="Password"
+          type="password"
           fullWidth
-          startIcon={<LoginIcon />}
-          onClick={handleSubmit}
-          style={{ backgroundColor:"#4D44B5"}}
-        >
+          variant="standard"
+          sx={{ width: "100%" }}
+          size="small"
+          value={passwordInput}
+          onChange={(event) => setPasswordInput(event.target.value)}
+        />
+      </div>
+      <div style={{ marginTop: "10px" }}>
+        <Button variant="contained" fullWidth onClick={handleSubmit} style={{ backgroundColor:"#4D44B5"}}>
           SIGN UP
         </Button>
       </div>
-
       {formValid && (
         <Stack sx={{ width: "100%", paddingTop: "10px" }} spacing={2}>
-          <Alert severity="error" size="small">
-            {formValid}
-          </Alert>
+          <Alert severity="error">{formValid}</Alert>
         </Stack>
       )}
-
       {success && (
         <Stack sx={{ width: "100%", paddingTop: "10px" }} spacing={2}>
-          <Alert severity="success" size="small">
-            {success}
-          </Alert>
+          <Alert severity="success">{success}</Alert>
         </Stack>
       )}
     </div>
   );
-}
+};
+
+export default Register;
