@@ -16,6 +16,7 @@ import AddNewTeacher from "./components/AddNewTeacher";
 import UserDashboard from "./page/UserDashboard";
 import Register from "./Register";
 import Chat from "./page/Chat"
+import Activities from "./component/Activities";
 function App() {
   return (
    
@@ -38,6 +39,7 @@ function App() {
         <Route path = "/Event"  element={<Calendar/>}></Route>
         <Route path="/Food/:foodId" element={<FoodDetail />} />
         <Route path="/Student/:studentId" element={<StudentDetail />} />
+        <Route path = "/Activity" element={<Activities></Activities>} ></Route>
 			</Routes>
       </StudentProvider>
         </TeacherProvider>
