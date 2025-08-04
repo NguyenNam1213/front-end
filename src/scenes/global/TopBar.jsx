@@ -55,7 +55,6 @@ const Topbar = () => {
         <IconButton className="user-info1" onClick={handleRegister} style={{ borderRadius: "10px" }}>
           <PersonOutlinedIcon />
           <span className="user-name">{username}</span>
-          {/* <span className="user-role">Admin</span> */}
         </IconButton>
       </Box>
       <NotificationDropdown anchorEl={anchorEl} handleClose={handleClose} />

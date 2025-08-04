@@ -6,11 +6,11 @@ import SideBar from '../scenes/global/SideBar';
 function UserDashboard() {
     // State cho phần Contacts
     const [contactSearchText, setContactSearchText] = useState('');
-    const [contactList, setContactList] = useState(['Samantha William', 'Tony Soap', 'Karen Hope', 'Jordan Nico', 'Nadila Adja']);
+    const [contactList, setContactList] = useState(['Hà Minh', 'Thắm Hồng', 'Minh Lệ', 'Việt Hoàng', 'Anh Huy']);
 
     // State cho phần Messages
     const [messageSearchText, setMessageSearchText] = useState('');
-    const [messageList, setMessageList] = useState(['Samantha William', 'Tony Soap', 'Karen Hope', 'Jordan Nico', 'Nadila Adja']);
+    const [messageList, setMessageList] = useState(['Hà Minh', 'Thắm Hồng', 'Minh Lệ', 'Việt Hoàng', 'Anh Huy']);
 
     // Lấy thông tin người dùng đang đăng nhập
     const [currentUser, setCurrentUser] = useState(null);
@@ -53,9 +53,9 @@ function UserDashboard() {
                         <Typography variant="h5" className="user-name" style={{ color: "#303972", fontWeight: "700" }}>
                             {currentUser ? currentUser.username : 'Nabila Azalea'}
                         </Typography>
-                        <Typography className="user-role" style={{ color: "#303972", fontWeight: "600" }}>Admin</Typography>
+                        <Typography className="user-role" style={{ color: "#303972", fontWeight: "600" }}>Nhân viên</Typography>
                         <Typography className="user-location">
-                            <i className="fas fa-map-marker-alt"></i> Jakarta, Indonesia
+                            <i className="fas fa-map-marker-alt"></i> Hà Nội
                         </Typography>
                     </Box>
                     <Box className="user-contact">
@@ -90,7 +90,7 @@ function UserDashboard() {
                                     <Avatar className="contact-avatar" />
                                     <Box className="contact-info">
                                         <Typography className="contact-name">{name}</Typography>
-                                        <Typography className="contact-class">Class VII-A</Typography>
+                                        <Typography className="contact-class">Phòng bảo mật</Typography>
                                     </Box>
                                     <Button className="message-button">
                                         <i className="fas fa-envelope"></i>
@@ -120,7 +120,7 @@ function UserDashboard() {
                                     <Avatar className="message-avatar" />
                                     <Box className="message-info">
                                         <Typography className="message-name">{name}</Typography>
-                                        <Typography className="message-preview">Lorem ipsum dolor sit amet...</Typography>
+                                        <Typography className="message-preview">Xin chào</Typography>
                                     </Box>
                                     <Typography className="message-time">12:45 PM</Typography>
                                     <Box className="message-status">

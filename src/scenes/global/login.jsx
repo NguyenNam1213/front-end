@@ -58,12 +58,12 @@ export default function Login() {
     setSuccess(null);
 
     if (emailError || !emailInput) {
-      setFormValid("Email is Invalid. Please Re-Enter");
+      setFormValid("Email không chính xác");
       return;
     }
 
     if (passwordError || !passwordInput) {
-      setFormValid("Password must be 5 to 20 characters long. Please Re-Enter");
+      setFormValid("Mật khẩu cần 5-20 kí tự");
       return;
     }
 
@@ -75,7 +75,7 @@ export default function Login() {
     );
 
     if (user) {
-      setSuccess("Login Successful");
+      setSuccess("Đăng nhập thành công");
       // Lưu lại thông tin đăng nhập nếu "Remember Me" được chọn
       if (rememberMe) {
         localStorage.setItem("currentUser", JSON.stringify(user));
@@ -83,7 +83,7 @@ export default function Login() {
       // Chuyển hướng đến trang UserDashboard
       navigate("/User");
     } else {
-      setFormValid("Invalid Email or Password. Please Try Again.");
+      setFormValid("Sai Email hoặc mật ");
     }
   };
 
